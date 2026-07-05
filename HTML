@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPA Barber Shop | Ipanema</title>
+  <meta
+    name="description"
+    content="IPA Barber Shop em Ipanema. Agende seu horário pelo WhatsApp ou Trinks. Atendimento premium em português, espanhol e inglês."
+  />
+
+  <style>
+    :root {
+      --bg: #151618;
+      --bg-soft: #1f2124;
+      --cement: #292c2f;
+      --card: rgba(255,255,255,0.07);
+      --card-strong: rgba(255,255,255,0.10);
+      --line: rgba(255,255,255,0.11);
+      --text: #f8f4ed;
+      --muted: #c8c0b3;
+      --sun: #ff7a18;
+      --sun-soft: #ffb347;
+      --ocean: #2aa7d6;
+      --ocean-soft: #7ed8ef;
+      --sand: #ead7b2;
+      --success: #25d366;
+      --danger: #e25b5b;
+      --shadow: 0 22px 60px rgba(0,0,0,0.35);
+      --radius: 24px;
+      --radius-sm: 18px;
+      --max-width: 1100px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 50% -10%, rgba(255,122,24,0.28), transparent 32%),
+        radial-gradient(circle at 50% 112%, rgba(42,167,214,0.18), transparent 28%),
+        linear-gradient(180deg, #121315 0%, #191b1e 48%, #21252a 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.055;
+      background:
+        linear-gradient(45deg,
+          transparent 0 8%,
+          rgba(255,255,255,0.22) 8% 9%,
+          transparent 9% 18%,
+          rgba(255,255,255,0.22) 18% 19%,
+          transparent 19% 28%,
+          rgba(255,255,255,0.22) 28% 29%,
+          transparent 29% 38%,
+          rgba(255,255,255,0.22) 38% 39%,
+          transparent 39% 48%,
+          rgba(255,255,255,0.22) 48% 49%,
+          transparent 49% 58%,
+          rgba(255,255,255,0.22) 58% 59%,
+          transparent 59% 68%,
+          rgba(255,255,255,0.22) 68% 69%,
+          transparent 69% 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.45) 20%, rgba(0,0,0,.85) 55%, transparent 100%);
+    }
+
+    .glow {
+      position: fixed;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .glow.sun {
+      top: -90px;
+      right: -70px;
+      background: rgba(255,122,24,0.18);
+    }
+
+    .glow.ocean {
+      bottom: -110px;
+      left: -80px;
+      background: rgba(42,167,214,0.16);
+    }
+
+    .site {
+      position: relative;
+      z-index: 1;
+      width: min(100%, var(--max-width));
+      margin: 0 auto;
+      padding: 18px 16px 42px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+      padding: 0 4px;
+    }
+
+    .mini-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--muted);
+    }
+
+    .mini-brand .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--sun), var(--ocean));
+      box-shadow: 0 0 18px rgba(255,122,24,0.35);
+    }
+
+    .lang-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      backdrop-filter: blur(10px);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 34px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.04));
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: auto -40px -70px auto;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(42,167,214,0.22), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: -60px auto auto 58%;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,122,24,0.28), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: end;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,179,71,0.12);
+      border: 1px solid rgba(255,179,71,0.22);
+      color: #ffd9aa;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 4vw, 4rem);
+      line-height: 1.02;
+      max-width: 560px;
+      text-wrap: balance;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 560px;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .hero-card {
+      border-radius: 24px;
+      padding: 18px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.10);
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-card-title {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      color: #ffd3a0;
+      margin-bottom: 10px;
+    }
+
+    .hero-list {
+      display: grid;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .hero-list strong {
+      color: var(--text);
+    }
+
+    .button {
+      appearance: none;
+      border: 0;
+      text-decoration: none;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      min-height: 52px;
+      padding: 0 18px;
+      border-radius: 18px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .18s ease, filter .18s ease, box-shadow .18s ease;
+      letter-spacing: 0.02em;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+    }
+
+    .button-primary {
+      background: linear-gradient(135deg, var(--sun), var(--sun-soft));
+      color: #1d1308;
+      box-shadow: 0 14px 30px rgba(255,122,24,0.22);
+    }
+
+    .button-whatsapp {
+      background: linear-gradient(135deg, #1fa855, #25d366);
+      color: white;
+      box-shadow: 0 20px 40px rgba(37,211,102,0.25);
+      font-size: 16px;
+    }
+
+    .button-whatsapp:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+
+    .button-secondary {
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .section {
+      margin-top: 28px;
+    }
+
+    .section-title {
+      margin: 0 0 12px 6px;
+      font-size: 12px;
+      color: #ffd4a5;
+      text-transform: uppercase;
+      letter-spacing: .16em;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .gallery-card {
+      position: relative;
+      min-height: 320px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+      box-shadow: var(--shadow);
+    }
+
+    .gallery-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 20px;
+      background: linear-gradient(180deg, transparent, rgba(8,10,12,0.88));
+    }
+
+    .gallery-overlay strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .gallery-overlay span {
+      display: block;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 90%;
+    }
+
+    .catalog-shell {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .catalog-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,122,24,0.08), transparent 35%, rgba(42,167,214,0.05));
+      pointer-events: none;
+    }
+
+    .catalog-head {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .catalog-head h2 {
+      margin: 0 0 6px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2rem, 3vw, 2.5rem);
+      line-height: 1.05;
+    }
+
+    .catalog-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      max-width: 600px;
+    }
+
+    .catalog-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .catalog-block,
+    .group-card {
+      position: relative;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.025));
+      padding: 16px;
+      overflow: hidden;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .catalog-block:hover,
+    .group-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 30px 70px rgba(0,0,0,0.45);
+    }
+
+    .catalog-block::after,
+    .group-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.05), transparent);
+      opacity: 0;
+      transition: opacity .3s;
+      pointer-events: none;
+    }
+
+    .catalog-block:hover::after,
+    .group-card:hover::after {
+      opacity: 1;
+    }
+
+    .catalog-block h3,
+    .group-card h3 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      color: var(--sand);
+    }
+
+    .catalog-item,
+    .service-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .catalog-item:first-of-type,
+    .service-item:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .catalog-item-content,
+    .service-item-content {
+      flex: 1;
+    }
+
+    .catalog-item strong,
+    .service-item strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .catalog-item span,
+    .service-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .price,
+    .catalog-item b {
+      font-weight: 800;
+      color: var(--sand);
+      white-space: nowrap;
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: rgba(255,179,71,0.12);
+      border: 1px solid rgba(255,179,71,0.25);
+    }
+
+    .service-cta {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,179,71,0.22);
+      background: rgba(255,179,71,0.1);
+      color: var(--sand);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+    }
+
+    .service-cta:hover {
+      transform: translateY(-1px);
+      background: rgba(255,179,71,0.16);
+      border-color: rgba(255,179,71,0.32);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .team-card {
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.025));
+      padding: 12px;
+      text-align: center;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .team-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    }
+
+    .team-photo {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 10px;
+      border-radius: 20px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 65% 30%, rgba(255,179,71,0.14), transparent 24%),
+        linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)),
+        linear-gradient(135deg, #2a2d31, #1b1d20);
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+    }
+
+    .team-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .team-photo.placeholder {
+      color: var(--sand);
+      font-size: 24px;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+
+    .team-body {
+      padding: 0;
+    }
+
+    .team-body strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .team-body span {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.45;
+      display: block;
+    }
+
+    .service-groups {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .rating-box {
+      border-radius: 22px;
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(255,179,71,0.15), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,179,71,0.3);
+    }
+
+    .rating-score {
+      font-size: 48px;
+      font-weight: 800;
+      color: var(--sand);
+      line-height: 1;
+      margin-bottom: 8px;
+      letter-spacing: -1px;
+    }
+
+    .rating-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .review-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .review-card {
+      border-radius: 20px;
+      padding: 16px;
+      background: rgba(255,255,255,0.045);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: transform .2s ease, background .2s ease;
+    }
+
+    .review-card:hover {
+      transform: translateY(-3px);
+      background: rgba(255,255,255,0.08);
+    }
+
+    .review-card .stars {
+      margin-bottom: 8px;
+      color: #ffd27e;
+      font-size: 14px;
+    }
+
+    .review-card p {
+      margin: 0;
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .review-card span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
+    }
+
+    .info-stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .info-list {
+      display: grid;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .info-list strong {
+      color: var(--text);
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+      position: relative;
+    }
+
+    form::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(255,122,24,0.2), rgba(42,167,214,0.2));
+      opacity: 0.15;
+      pointer-events: none;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 14px;
+      border-radius: 15px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.05);
+      color: var(--text);
+      outline: none;
+      font-size: 15px;
+      transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #9c958a;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(255,179,71,0.45);
+      box-shadow: 0 0 0 4px rgba(255,122,24,0.10);
+      background: rgba(255,255,255,0.065);
+    }
+
+    select option {
+      color: #111;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .note {
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .actions {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .status {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+    }
+
+    .status.error {
+      display: block;
+      background: rgba(226,91,91,0.12);
+      border: 1px solid rgba(226,91,91,0.24);
+      color: #ffd5d5;
+    }
+
+    .tip {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      border-radius: 18px;
+      padding: 14px;
+      background: rgba(37,211,102,0.10);
+      border: 1px solid rgba(37,211,102,0.18);
+      color: #daf7e3;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .product-shell {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .product-card {
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.025));
+      overflow: hidden;
+      transition: transform .22s ease, box-shadow .22s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    }
+
+    .product-image {
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .product-image[alt] {
+      font-size: 0;
+    }
+
+    .product-card img {
+      background-color: rgba(255,255,255,0.02);
+    }
+
+    .product-image {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: contain;
+      display: block;
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+    }
+
+    .product-body {
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .product-body strong {
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    .product-body span {
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .product-price {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: fit-content;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255,179,71,0.12);
+      border: 1px solid rgba(255,179,71,0.22);
+      color: var(--sand);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .product-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 22px;
+      line-height: 1.8;
+      padding-bottom: 8px;
+    }
+
+    .footer-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .badge {
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    @media (max-width: 920px) {
+      .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hero-grid,
+      .gallery-grid,
+      .review-grid,
+      .info-grid,
+      .service-groups,
+      .catalog-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .catalog-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      .site {
+        padding-inline: 12px;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero {
+        padding: 22px;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .team-card {
+        padding: 10px;
+      }
+
+      .team-photo {
+        width: 72px;
+        height: 72px;
+        border-radius: 16px;
+      }
+
+      .team-body strong {
+        font-size: 14px;
+      }
+
+      .team-body span {
+        font-size: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="glow sun"></div>
+  <div class="glow ocean"></div>
+
+  <main class="site">
+    <div class="topbar">
+      <div class="mini-brand">
+        <span class="dot"></span>
+        <span>Essência carioca premium</span>
+      </div>
+
+      <div class="lang-badges" aria-label="Idiomas atendidos">
+        <span title="Português">🇧🇷</span>
+        <span title="Español">🇪🇸</span>
+        <span title="English">🇺🇸</span>
+        <span style="font-size:12px; color:var(--muted); margin-left:4px;">PT • ES • EN</span>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="tag">IPA Barber Shop · Ipanema</div>
+          <h1>Estilo, precisão e presença no coração de Ipanema.</h1>
+          <p>
+            Uma experiência de barbearia premium com identidade carioca, atendimento em português,
+            espanhol e inglês, agendamento prático e serviço de alto nível para cabelo, barba e cuidados completos.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-whatsapp" href="#agendamento">📲 Agendar pelo WhatsApp</a>
+            <a class="button button-primary" href="https://www.trinks.com/ipa-barber-shop" target="_blank" rel="noopener noreferrer">📅 Agendar pelo Trinks</a>
+            <a class="button button-secondary" href="https://www.google.com/maps/place/IPA+Barber+Shop+-+Barbearia/@-22.9857607,-43.2009412,17z/data=!3m1!4b1!4m6!3m5!1s0x9bd5af02422d63:0xa9947b7cd99b0d3!8m2!3d-22.9857657!4d-43.1983663!16s%2Fg%2F11w_n6h3rf?entry=ttu&g_ep=EgoyMDI2MDQyMi4wIKXMDSoASAFQAw%3D%3D/" target="_blank" rel="noopener noreferrer">📍 Como chegar</a>
+            <a class="button button-secondary" href="#produtos">🛍️ Ver catálogo de itens</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-title">Informações rápidas</div>
+          <div class="hero-list">
+            <div><strong>Horários</strong><br>Domingo: 10:00 às 16:00<br>Segunda a sábado: 09:00 às 20:00</div>
+            <div><strong>Endereço</strong><br>Rua Prudente de Morais, 167, Loja A<br>Ipanema, Rio de Janeiro - RJ</div>
+            <div><strong>Idiomas</strong><br>Português, Español, English</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Ambiente da barbearia</div>
+      <div class="card">
+        <div class="gallery-grid">
+          <article class="gallery-card">
+            <img src="img/barbearia-1.jpg" alt="Interior da IPA Barber Shop" class="gallery-image">
+            <div class="gallery-overlay">
+              <strong>Ambiente premium</strong>
+              <span>Um espaço moderno, confortável e pensado para elevar a experiência do cliente em Ipanema.</span>
+            </div>
+          </article>
+
+          <article class="gallery-card">
+            <img src="img/barbearia-2.jpg" alt="Detalhes da IPA Barber Shop" class="gallery-image">
+            <div class="gallery-overlay">
+              <strong>Estilo & presença</strong>
+              <span>Design autoral, atendimento de alto padrão e uma atmosfera que une elegância com identidade carioca.</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Catálogo de serviços</div>
+      <div class="card catalog-shell">
+        <div class="catalog-head">
+          <div>
+            <h2>Serviços & preços</h2>
+            <p>Escolha o serviço ideal e siga direto para o agendamento pelo WhatsApp ou pelo Trinks, com os mesmos valores e categorias já definidos para a IPA Barber Shop.</p>
+          </div>
+          <a class="button button-primary" href="#agendamento">Agendar agora</a>
+        </div>
+
+        <div class="catalog-grid">
+          <section class="catalog-block">
+            <h3>Cortes</h3>
+
+            <div class="catalog-item">
+              <div class="catalog-item-content">
+                <strong>Corte Masculino</strong>
+                <span>30min · Higienização e secagem.</span>
+                <a class="service-cta" href="#agendamento" data-service="Corte Masculino">Agendar este serviço</a>
+              </div>
+              <b>R$ 80,00</b>
+            </div>
+
+            <div class="catalog-item">
+              <div class="catalog-item-content">
+                <strong>Corte Infantil</strong>
+                <span>30min</span>
+                <a class="service-cta" href="#agendamento" data-service="Corte Infantil">Agendar este serviço</a>
+              </div>
+              <b>R$ 85,00</b>
+            </div>
+
+            <div class="catalog-item">
+              <div class="catalog-item-content">
+                <strong>Corte Feminino</strong>
+                <span>45min</span>
+                <a class="service-cta" href="#agendamento" data-service="Corte Feminino">Agendar este serviço</a>
+              </div>
+              <b>R$ 120,00</b>
+            </div>
+
+            <div class="catalog-item">
+              <div class="catalog-item-content">
+                <strong>Combo - Corte e Barba</strong>
+                <span>1h</span>
+                <a class="service-cta" href="#agendamento" data-service="Combo - Corte e Barba">Agendar este serviço</a>
+              </div>
+              <b>R$ 125,00</b>
+            </div>
+          </section>
+
+          <section class="catalog-block">
+            <h3>Barba</h3>
+
+            <div class="catalog-item">
+              <div class="catalog-item-content">
+                <strong>Barba</strong>
+                <span>30min</span>
+                <a class="service-cta" href="#agendamento" data-service="Barba">Agendar este serviço</a>
+              </div>
+              <b>R$ 65,00</b>
+            </div>
+
+            <div class="catalog-item">
+              <div class="catalog-item-content">
+                <strong>Barboterapia</strong>
+                <span>50min</span>
+                <a class="service-cta" href="#agendamento" data-service="Barboterapia">Agendar este serviço</a>
+              </div>
+              <b>R$ 90,00</b>
+            </div>
+
+            <div class="catalog-item">
+              <div class="catalog-item-content">
+                <strong>Camuflagem de Barba</strong>
+                <span>1h</span>
+                <a class="service-cta" href="#agendamento" data-service="Camuflagem de Barba">Agendar este serviço</a>
+              </div>
+              <b>R$ 80,00</b>
+            </div>
+          </section>
+
+          <section class="catalog-block">
+            <h3>Coloração e transformação</h3>
+
+            <div class="catalog-item">
+              <div class="catalog-item-content">
+                <strong>Camuflagem de Cabelo</strong>
+                <span>1h</span>
+                <a class="service-cta" href="#agendamento" data-service="Camuflagem de Cabelo">Agendar este serviço</a>
+              </div>
+              <b>R$ 90,00</b>
+            </div>
+
+            <div class="catalog-item">
+              <div class="catalog-item-content">
+                <strong>Reflexo</strong>
+                <span>1h30</span>
+                <a class="service-cta" href="#agendamento" data-service="Reflexo">Agendar este serviço</a>
+              </div>
+              <b>R$ 150,00</b>
+            </div>
+
+            <div class="catalog-item">
+              <div class="catalog-item-content">
+                <strong>Platinado</strong>
+                <span>2h30</span>
+                <a class="service-cta" href="#agendamento" data-service="Platinado">Agendar este serviço</a>
+              </div>
+              <b>R$ 250,00</b>
+            </div>
+          </section>
+
+          <section class="catalog-block">
+            <h3>Tratamentos capilares</h3>
+
+            <div class="catalog-item">
+              <div class="catalog-item-content">
+                <strong>Hidratação</strong>
+                <span>40min</span>
+                <a class="service-cta" href="#agendamento" data-service="Hidratação">Agendar este serviço</a>
+              </div>
+              <b>R$ 40,00</b>
+            </div>
+
+            <div class="catalog-item">
+              <div class="catalog-item-content">
+                <strong>Relaxamento</strong>
+                <span>40min</span>
+                <a class="service-cta" href="#agendamento" data-service="Relaxamento">Agendar este serviço</a>
+              </div>
+              <b>R$ 100,00</b>
+            </div>
+
+            <div class="catalog-item">
+              <div class="catalog-item-content">
+                <strong>Selagem</strong>
+                <span>1h</span>
+                <a class="service-cta" href="#agendamento" data-service="Selagem">Agendar este serviço</a>
+              </div>
+              <b>R$ 150,00</b>
+            </div>
+          </section>
+
+          <section class="catalog-block">
+            <h3>Acabamento e manutenção</h3>
+
+            <div class="catalog-item">
+              <div class="catalog-item-content">
+                <strong>Pezinho</strong>
+                <span>20min</span>
+                <a class="service-cta" href="#agendamento" data-service="Pezinho">Agendar este serviço</a>
+              </div>
+              <b>R$ 30,00</b>
+            </div>
+
+            <div class="catalog-item">
+              <div class="catalog-item-content">
+                <strong>Lavagem / Shampoo</strong>
+                <span>20min · Lavar os cabelos.</span>
+                <a class="service-cta" href="#agendamento" data-service="Lavagem / Shampoo">Agendar este serviço</a>
+              </div>
+              <b>R$ 30,00</b>
+            </div>
+
+            <div class="catalog-item">
+              <div class="catalog-item-content">
+                <strong>Sobrancelha</strong>
+                <span>20min</span>
+                <a class="service-cta" href="#agendamento" data-service="Sobrancelha">Agendar este serviço</a>
+              </div>
+              <b>R$ 40,00</b>
+            </div>
+          </section>
+
+          <section class="catalog-block">
+            <h3>Depilação e cuidados com a pele</h3>
+
+            <div class="catalog-item">
+              <div class="catalog-item-content">
+                <strong>Depilação - Nariz</strong>
+                <span>15min</span>
+                <a class="service-cta" href="#agendamento" data-service="Depilação - Nariz">Agendar este serviço</a>
+              </div>
+              <b>R$ 30,00</b>
+            </div>
+
+            <div class="catalog-item">
+              <div class="catalog-item-content">
+                <strong>Depilação - Orelha</strong>
+                <span>15min</span>
+                <a class="service-cta" href="#agendamento" data-service="Depilação - Orelha">Agendar este serviço</a>
+              </div>
+              <b>R$ 30,00</b>
+            </div>
+
+            <div class="catalog-item">
+              <div class="catalog-item-content">
+                <strong>Combo - Depilação - Nariz e Orelha</strong>
+                <span>30min</span>
+                <a class="service-cta" href="#agendamento" data-service="Combo - Depilação - Nariz e Orelha">Agendar este serviço</a>
+              </div>
+              <b>R$ 50,00</b>
+            </div>
+
+            <div class="catalog-item">
+              <div class="catalog-item-content">
+                <strong>Limpeza de Pele</strong>
+                <span>50min</span>
+                <a class="service-cta" href="#agendamento" data-service="Limpeza de Pele">Agendar este serviço</a>
+              </div>
+              <b>R$ 80,00</b>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Nossa equipe</div>
+      <div class="grid-3">
+        <article class="team-card">
+          <div class="team-photo placeholder">R</div>
+          <div class="team-body">
+            <strong>Ronaldo</strong>
+            <span>Foto em breve</span>
+          </div>
+        </article>
+
+        <article class="team-card">
+          <div class="team-photo">
+            <img src="img/joao.jpg" alt="João">
+          </div>
+          <div class="team-body">
+            <strong>João</strong>
+            <span></span>
+          </div>
+        </article>
+
+        <article class="team-card">
+          <div class="team-photo">
+            <img src="img/matheus.jpg" alt="Matheus">
+          </div>
+          <div class="team-body">
+            <strong>Matheus</strong>
+            <span></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Avaliações reais</div>
+      <div class="review-grid">
+        <div class="rating-box">
+          <div class="rating-score">5.0</div>
+          <p>
+            72 avaliações no Google.<br>
+            Atendimento elogiado por clientes locais e visitantes de Ipanema.
+          </p>
+
+          <div style="margin-top:16px;">
+            <a class="button button-primary" href="https://www.google.com/maps/place/IPA+Barber+Shop+-+Barbearia/@-22.9857212,-43.2009627,17z/data=!4m8!3m7!1s0x9bd5af02422d63:0xa9947b7cd99b0d3!8m2!3d-22.9857657!4d-43.1983663!9m1!1b1!16s%2Fg%2F11w_n6h3rf?entry=ttu&g_ep=EgoyMDI2MDQyMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" style="width:100%;">
+              Ver avaliações no Google
+            </a>
+          </div>
+        </div>
+
+        <div class="review-list">
+          <article class="review-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>“Experiência excelente com o Ronaldo. Atendimento impecável e ambiente muito agradável.”</p>
+            <span>— Cliente Google</span>
+          </article>
+
+          <article class="review-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>“Matheus é muito bom, melhor corte da região. Sempre levo meu filho e nunca me arrependo.”</p>
+            <span>— Cliente Google</span>
+          </article>
+
+          <article class="review-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>“Atención y profesionalismo de alta calidad. El espacio es excelente, incluso para tomar una cerveza o un café mientras esperas.”</p>
+            <span>— Cliente Google</span>
+          </article>
+
+          <article class="review-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>“Ronaldo is the best barber in Ipanema. My trusted place for both haircut and beard.”</p>
+            <span>— Google Review</span>
+          </article>
+
+          <article class="review-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>“Great location, friendly atmosphere, and top-quality service. Highly recommended in Ipanema.”</p>
+            <span>— Google Review</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">Informações da barbearia</div>
+      <div class="info-grid">
+        <div class="info-stack">
+          <section class="card">
+            <div class="info-list">
+              <div>
+                <strong>Endereço</strong><br>
+                Rua Prudente de Morais, 167, Loja A, Ipanema<br>
+                Rio de Janeiro - RJ · 22420-041
+              </div>
+
+              <div>
+                <strong>Horários</strong><br>
+                Domingo: 10:00 às 16:00<br>
+                Segunda-feira a sábado: 09:00 às 20:00
+              </div>
+
+              <div>
+                <strong>Contato</strong><br>
+                (21) 96682-6675<br>
+                (21) 99264-5595
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="info-list">
+              <div>
+                <strong>Idiomas</strong><br>
+                Português · Español · English
+              </div>
+
+              <div>
+                <strong>Facilidades</strong><br>
+                Atendemos adultos e crianças · Aceita cartão de crédito
+              </div>
+
+              <div>
+                <strong>Formas de pagamento</strong><br>
+                PIX, dinheiro, transferência, Visa, Mastercard, American Express, Hipercard, Elo Crédito, Maestro/Redeshop, Visa Electron, Elo Débito.
+              </div>
+
+              <div>
+                <strong>Instagram</strong><br>
+                @ipabarbershop
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section class="card" id="agendamento">
+          <form id="bookingForm">
+            <div>
+              <label for="nome">Nome completo</label>
+              <input id="nome" name="nome" type="text" placeholder="Digite seu nome" required />
+            </div>
+
+            <div>
+              <label for="telefone">Telefone</label>
+              <input id="telefone" name="telefone" type="tel" placeholder="(00) 00000-0000" required />
+            </div>
+
+            <div>
+              <label for="profissional">Profissional</label>
+              <select id="profissional" name="profissional" required>
+                <option value="">Selecione um profissional</option>
+                <option>Ronaldo</option>
+                <option>João</option>
+                <option>Matheus</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="servico">Serviço desejado</label>
+              <select id="servico" name="servico" required>
+                <option value="">Selecione um serviço</option>
+                <option>Corte Masculino</option>
+                <option>Corte Infantil</option>
+                <option>Corte Feminino</option>
+                <option>Combo - Corte e Barba</option>
+                <option>Barba</option>
+                <option>Barboterapia</option>
+                <option>Camuflagem de Barba</option>
+                <option>Camuflagem de Cabelo</option>
+                <option>Reflexo</option>
+                <option>Platinado</option>
+                <option>Hidratação</option>
+                <option>Relaxamento</option>
+                <option>Selagem</option>
+                <option>Pezinho</option>
+                <option>Lavagem / Shampoo</option>
+                <option>Sobrancelha</option>
+                <option>Depilação - Nariz</option>
+                <option>Depilação - Orelha</option>
+                <option>Combo - Depilação - Nariz e Orelha</option>
+                <option>Limpeza de Pele</option>
+              </select>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label for="data">Data</label>
+                <input id="data" name="data" type="date" required />
+              </div>
+
+              <div>
+                <label for="horario">Horário</label>
+                <select id="horario" name="horario" required>
+                  <option value="">Escolha</option>
+                  <option>09:00</option>
+                  <option>10:00</option>
+                  <option>11:00</option>
+                  <option>12:00</option>
+                  <option>13:00</option>
+                  <option>14:00</option>
+                  <option>15:00</option>
+                  <option>16:00</option>
+                  <option>17:00</option>
+                  <option>18:00</option>
+                  <option>19:00</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="pagamento">Forma de pagamento</label>
+              <select id="pagamento" name="pagamento" required>
+                <option value="">Selecione</option>
+                <option>PIX</option>
+                <option>Dinheiro</option>
+                <option>Cartão de Débito</option>
+                <option>Cartão de Crédito</option>
+                <option>Transferência</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="obs">Observações</label>
+              <textarea id="obs" name="obs" rows="4" placeholder="Ex.: preferência de corte, detalhe do serviço, atendimento infantil, etc."></textarea>
+              <div class="note">
+                O pedido será enviado para o WhatsApp da barbearia. A confirmação do horário será feita pela equipe.
+              </div>
+            </div>
+
+            <div id="status" class="status"></div>
+
+            <div class="actions">
+              <button type="submit" class="button button-whatsapp">Enviar agendamento no WhatsApp</button>
+              <a class="button button-primary" href="https://www.trinks.com/ipa-barber-shop" target="_blank" rel="noopener noreferrer">Agendar pelo Trinks</a>
+              <button type="button" class="button button-secondary" id="clearBtn">Limpar campos</button>
+            </div>
+          </form>
+
+          <div style="height:1px; background:linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent); margin:18px 0;"></div>
+
+          <div class="tip">
+            <div>✅</div>
+            <div>
+              Após o envio, você será redirecionado ao WhatsApp com a mensagem pronta contendo nome,
+              profissional, serviço, data, horário, forma de pagamento e observações.
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+        <section class="section" id="produtos">
+      <div class="section-title">Produtos disponíveis</div>
+      <div class="card product-shell">
+        <div class="catalog-head">
+          <div>
+            <h2>Produtos profissionais</h2>
+            <p>Os mesmos itens usados e recomendados na IPA Barber Shop, organizados em um catálogo para compra direta pelo WhatsApp.</p>
+          </div>
+          <a class="button button-whatsapp" href="https://wa.me/5521966826675" target="_blank" rel="noopener noreferrer">Comprar pelo WhatsApp</a>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <img src="img/produtos/po_modelador.png" alt="Pó Modelador Pomada em Pó 15g" class="product-image">
+            <div class="product-body">
+              <strong>Pó Modelador Pomada em Pó 15g</strong>
+              <span>Textura leve • volume e acabamento seco</span>
+              <div class="product-price">R$ 60,00</div>
+              <div class="product-actions">
+                <a class="service-cta" href="https://wa.me/5521966826675?text=Olá,%20tenho%20interesse%20no%20produto%20Pó%20Modelador%20Pomada%20em%20Pó%2015g." target="_blank" rel="noopener noreferrer">Comprar no WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="img/produtos/locao-pos-barba-240ml.png" alt="Loção Pós Barba 240ml" class="product-image">
+            <div class="product-body">
+              <strong>Loção Pós Barba 240ml</strong>
+              <span>Conforto pós-barba • sensação refrescante</span>
+              <div class="product-price">Preço sob consulta</div>
+              <div class="product-actions">
+                <a class="service-cta" href="https://wa.me/5521966826675?text=Olá,%20tenho%20interesse%20no%20produto%20Loção%20Pós%20Barba%20240ml." target="_blank" rel="noopener noreferrer">Comprar no WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="img/produtos/oleo_barba.png" alt="Óleo para Barba 30ml" class="product-image">
+            <div class="product-body">
+              <strong>Óleo para Barba 30ml</strong>
+              <span>Hidratação e brilho controlado</span>
+              <div class="product-price">R$ 60,00</div>
+              <div class="product-actions">
+                <a class="service-cta" href="https://wa.me/5521966826675?text=Olá,%20tenho%20interesse%20no%20produto%20Óleo%20para%20Barba%2030ml." target="_blank" rel="noopener noreferrer">Comprar no WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="img/produtos/shampoo-fortalecedor-para-barba-250ml.png" alt="Shampoo Fortalecedor para Barba 250ml" class="product-image">
+            <div class="product-body">
+              <strong>Shampoo Fortalecedor para Barba 250ml</strong>
+              <span>Limpeza e fortalecimento diário</span>
+              <div class="product-price">Preço sob consulta</div>
+              <div class="product-actions">
+                <a class="service-cta" href="https://wa.me/5521966826675?text=Olá,%20tenho%20interesse%20no%20produto%20Shampoo%20Fortalecedor%20para%20Barba%20250ml." target="_blank" rel="noopener noreferrer">Comprar no WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="img/produtos/tonico-capilar-blend-de-crescimento-120ml.png" alt="Blend Loção Tônica Capilar" class="product-image">
+            <div class="product-body">
+              <strong>Blend Loção Tônica Capilar</strong>
+              <span>Cuidado capilar com foco em fortalecimento</span>
+              <div class="product-price">R$ 50,00</div>
+              <div class="product-actions">
+                <a class="service-cta" href="https://wa.me/5521966826675?text=Olá,%20tenho%20interesse%20no%20produto%20Tônico%20Capilar%20Blend%20de%20Crescimento%20120ml." target="_blank" rel="noopener noreferrer">Comprar no WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="img/produtos/creme-pre-barba-350g.png" alt="Creme Pré Barba 350g" class="product-image">
+            <div class="product-body">
+              <strong>Creme Pré Barba 350g</strong>
+              <span>Preparação da pele para um barbear confortável</span>
+              <div class="product-price">Preço sob consulta</div>
+              <div class="product-actions">
+                <a class="service-cta" href="https://wa.me/5521966826675?text=Olá,%20tenho%20interesse%20no%20produto%20Creme%20Pré%20Barba%20350g." target="_blank" rel="noopener noreferrer">Comprar no WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="img/produtos/mascara-remocao-cravos-120ml.png" alt="Máscara Remoção de Cravos 120ml" class="product-image">
+            <div class="product-body">
+              <strong>Máscara Remoção de Cravos 120ml</strong>
+              <span>Cuidado facial e limpeza de pele</span>
+              <div class="product-price">Preço sob consulta</div>
+              <div class="product-actions">
+                <a class="service-cta" href="https://wa.me/5521966826675?text=Olá,%20tenho%20interesse%20no%20produto%20Máscara%20Remoção%20de%20Cravos%20120ml." target="_blank" rel="noopener noreferrer">Comprar no WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="img/produtos/grooming-modelador-240ml.png" alt="Grooming Modelador 240ml" class="product-image">
+            <div class="product-body">
+              <strong>Grooming Modelador 240ml</strong>
+              <span>Pré-modelagem e acabamento profissional</span>
+              <div class="product-price">Preço sob consulta</div>
+              <div class="product-actions">
+                <a class="service-cta" href="https://wa.me/5521966826675?text=Olá,%20tenho%20interesse%20no%20produto%20Grooming%20Modelador%20240ml." target="_blank" rel="noopener noreferrer">Comprar no WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="img/produtos/refil-shaving-gel-1kg.png" alt="Refil Shaving Gel 1kg" class="product-image">
+            <div class="product-body">
+              <strong>Refil Shaving Gel 1kg</strong>
+              <span>Alta performance para o ritual de barbear</span>
+              <div class="product-price">Preço sob consulta</div>
+              <div class="product-actions">
+                <a class="service-cta" href="https://wa.me/5521966826675?text=Olá,%20tenho%20interesse%20no%20produto%20Refil%20Shaving%20Gel%201kg." target="_blank" rel="noopener noreferrer">Comprar no WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="img/produtos/condicionador-para-barba-250ml.png" alt="Condicionador para Barba 250ml" class="product-image">
+            <div class="product-body">
+              <strong>Condicionador para Barba 250ml</strong>
+              <span>Maciez e hidratação para os fios</span>
+              <div class="product-price">Preço sob consulta</div>
+              <div class="product-actions">
+                <a class="service-cta" href="https://wa.me/5521966826675?text=Olá,%20tenho%20interesse%20no%20produto%20Condicionador%20para%20Barba%20250ml." target="_blank" rel="noopener noreferrer">Comprar no WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="img/produtos/pasta-efeito-black-150g-level-8.png" alt="Pasta Efeito Black 150g Level 8" class="product-image">
+            <div class="product-body">
+              <strong>Pasta Efeito Black 150g Level 8</strong>
+              <span>Efeito black • fixação elevada</span>
+              <div class="product-price">Preço sob consulta</div>
+              <div class="product-actions">
+                <a class="service-cta" href="https://wa.me/5521966826675?text=Olá,%20tenho%20interesse%20no%20produto%20Pasta%20Efeito%20Black%20150g%20Level%208." target="_blank" rel="noopener noreferrer">Comprar no WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="img/produtos/pasta-capilar-matte-creme-150g-level-7.png" alt="Pasta Capilar Matte Creme 150g Level 7" class="product-image">
+            <div class="product-body">
+              <strong>Pasta Capilar Matte Creme 150g Level 7</strong>
+              <span>Matte cream • fixação forte</span>
+              <div class="product-price">Preço sob consulta</div>
+              <div class="product-actions">
+                <a class="service-cta" href="https://wa.me/5521966826675?text=Olá,%20tenho%20interesse%20no%20produto%20Pasta%20Capilar%20Matte%20Creme%20150g%20Level%207." target="_blank" rel="noopener noreferrer">Comprar no WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="img/produtos/cera-capilar-matte-wax-bisnaga-120g.png" alt="Cera Capilar Matte Wax Bisnaga 120g" class="product-image">
+            <div class="product-body">
+              <strong>Cera Capilar Matte Wax Bisnaga 120g</strong>
+              <span>Acabamento seco e prático no dia a dia</span>
+              <div class="product-price">Preço sob consulta</div>
+              <div class="product-actions">
+                <a class="service-cta" href="https://wa.me/5521966826675?text=Olá,%20tenho%20interesse%20no%20produto%20Cera%20Capilar%20Matte%20Wax%20Bisnaga%20120g." target="_blank" rel="noopener noreferrer">Comprar no WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="img/produtos/balm-para-barba-120ml.png" alt="Balm para Barba" class="product-image">
+            <div class="product-body">
+              <strong>Balm para Barba</strong>
+              <span>Modelagem com hidratação e maciez</span>
+              <div class="product-price">R$ 60,00</div>
+              <div class="product-actions">
+                <a class="service-cta" href="https://wa.me/5521966826675?text=Olá,%20tenho%20interesse%20no%20produto%20Balm%20para%20Barba%20120ml." target="_blank" rel="noopener noreferrer">Comprar no WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="img/produtos/cera-capilar-matte-wax-120g.png" alt="Cera Capilar Matte Wax 120g" class="product-image">
+            <div class="product-body">
+              <strong>Cera Capilar Matte Wax 120g</strong>
+              <span>Efeito matte e definição profissional</span>
+              <div class="product-price">Preço sob consulta</div>
+              <div class="product-actions">
+                <a class="service-cta" href="https://wa.me/5521966826675?text=Olá,%20tenho%20interesse%20no%20produto%20Cera%20Capilar%20Matte%20Wax%20120g." target="_blank" rel="noopener noreferrer">Comprar no WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="img/produtos/cera_6.png" alt="Creme Capilar 150g Nível 6 Efeito Teia" class="product-image">
+            <div class="product-body">
+              <strong>Creme Capilar 150g Nível 6 Efeito Teia</strong>
+              <span>Textura efeito teia • definição com personalidade</span>
+              <div class="product-price">R$ 60,00</div>
+              <div class="product-actions">
+                <a class="service-cta" href="https://wa.me/5521966826675?text=Olá,%20tenho%20interesse%20no%20produto%20Modelador%20Efeito%20Teia%20120g%20Level%206." target="_blank" rel="noopener noreferrer">Comprar no WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="img/produtos/cola.png" alt="Gel Cola 300g Fixação Extra Forte" class="product-image">
+            <div class="product-body">
+              <strong>Gel Cola 300g Fixação Extra Forte</strong>
+              <span>Fixação extra forte • acabamento duradouro</span>
+              <div class="product-price">R$ 40,00</div>
+              <div class="product-actions">
+                <a class="service-cta" href="https://wa.me/5521966826675?text=Olá,%20tenho%20interesse%20no%20produto%20Gel%20Cola%20Black%20300g." target="_blank" rel="noopener noreferrer">Comprar no WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="img/produtos/cera_3.png" alt="Cera Capilar 75g Nível 3 Matte Seco" class="product-image">
+            <div class="product-body">
+              <strong>Cera Capilar 75g Nível 3 Matte Seco</strong>
+              <span>Efeito seco • fixação leve</span>
+              <div class="product-price">R$ 45,00</div>
+              <div class="product-actions">
+                <a class="service-cta" href="https://wa.me/5521966826675?text=Olá,%20tenho%20interesse%20no%20produto%20Cera%20Capilar%20Matte%20Seco%2060g." target="_blank" rel="noopener noreferrer">Comprar no WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="img/produtos/shampoo-para-barba-250ml.png" alt="Shampoo para Barba 250ml" class="product-image">
+            <div class="product-body">
+              <strong>Shampoo para Barba 250ml</strong>
+              <span>Limpeza equilibrada para a rotina da barba</span>
+              <div class="product-price">Preço sob consulta</div>
+              <div class="product-actions">
+                <a class="service-cta" href="https://wa.me/5521966826675?text=Olá,%20tenho%20interesse%20no%20produto%20Shampoo%20para%20Barba%20250ml." target="_blank" rel="noopener noreferrer">Comprar no WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="img/produtos/cera_2.png" alt="Pasta Capilar 150g Nível 2 Efeito Médio" class="product-image">
+            <div class="product-body">
+              <strong>Pasta Capilar 150g Nível 2 Efeito Médio</strong>
+              <span>Fixação média • acabamento profissional</span>
+              <div class="product-price">R$ 50,00</div>
+              <div class="product-actions">
+                <a class="service-cta" href="https://wa.me/5521966826675?text=Olá,%20tenho%20interesse%20no%20produto%20Pasta%20Capilar%20150g%20Level%202." target="_blank" rel="noopener noreferrer">Comprar no WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="img/produtos/cera_4.png" alt="Pasta Capilar 150g Nível 4 Efeito Forte" class="product-image">
+            <div class="product-body">
+              <strong>Pasta Capilar 150g Nível 4 Efeito Forte</strong>
+              <span>Modelagem firme com visual natural</span>
+              <div class="product-price">Preço sob consulta</div>
+              <div class="product-actions">
+                <a class="service-cta" href="https://wa.me/5521966826675?text=Olá,%20tenho%20interesse%20no%20produto%20Pasta%20Capilar%20150g%20Level%204." target="_blank" rel="noopener noreferrer">Comprar no WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="img/produtos/cera_5.png" alt="Pasta Capilar 150g Nível 5 Efeito Extra Forte" class="product-image">
+            <div class="product-body">
+              <strong>Pasta Capilar 150g Nível 5 Efeito Extra Forte</strong>
+              <span>Fixação extra forte com presença e definição</span>
+              <div class="product-price">Preço sob consulta</div>
+              <div class="product-actions">
+                <a class="service-cta" href="https://wa.me/5521966826675?text=Olá,%20tenho%20interesse%20no%20produto%20Pasta%20Capilar%20150g%20Level%205." target="_blank" rel="noopener noreferrer">Comprar no WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="img/produtos/gel-cola-500g-incolor.png" alt="Gel Cola 500g Incolor" class="product-image">
+            <div class="product-body">
+              <strong>Gel Cola 500g Incolor</strong>
+              <span>Fixação intensa sem pigmentação</span>
+              <div class="product-price">Preço sob consulta</div>
+              <div class="product-actions">
+                <a class="service-cta" href="https://wa.me/5521966826675?text=Olá,%20tenho%20interesse%20no%20produto%20Gel%20Cola%20500g%20Incolor." target="_blank" rel="noopener noreferrer">Comprar no WhatsApp</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="product-card">
+            <img src="img/produtos/cera_1.png" alt="Pasta Capilar 150g Nível 1 Efeito Leve" class="product-image">
+            <div class="product-body">
+              <strong>Pasta Capilar 150g Nível 1 Efeito Leve</strong>
+              <span>Modelagem leve para acabamento versátil</span>
+              <div class="product-price">R$ 50,00</div>
+              <div class="product-actions">
+                <a class="service-cta" href="https://wa.me/5521966826675?text=Olá,%20tenho%20interesse%20no%20produto%20Pasta%20Modeladora%20120g%20Level%201." target="_blank" rel="noopener noreferrer">Comprar no WhatsApp</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      IPA Barber Shop · Ipanema · Atendimento em português, espanhol e inglês.
+
+      <div class="footer-badges">
+        <span class="badge">ipanema</span>
+        <span class="badge">Agendamento rápido</span>
+        <span class="badge">Rio</span>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const WHATSAPP_NUMBER = '5521966826675';
+
+    const form = document.getElementById('bookingForm');
+    const clearBtn = document.getElementById('clearBtn');
+    const statusBox = document.getElementById('status');
+    const dataInput = document.getElementById('data');
+
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');
+    dataInput.min = `${yyyy}-${mm}-${dd}`;
+
+    function formatDateBR(dateStr) {
+      if (!dateStr) return '';
+      const [year, month, day] = dateStr.split('-');
+      return `${day}/${month}/${year}`;
+    }
+
+    function showError(message) {
+      statusBox.className = 'status error';
+      statusBox.textContent = message;
+    }
+
+    function clearError() {
+      statusBox.className = 'status';
+      statusBox.textContent = '';
+    }
+
+    document.querySelectorAll('.service-cta').forEach((button) => {
+      button.addEventListener('click', function () {
+        const selectedService = this.dataset.service;
+        const serviceSelect = document.getElementById('servico');
+
+        if (serviceSelect && selectedService) {
+          serviceSelect.value = selectedService;
+        }
+      });
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      clearError();
+
+      const nome = document.getElementById('nome').value.trim();
+      const telefone = document.getElementById('telefone').value.trim();
+      const profissional = document.getElementById('profissional').value;
+      const servico = document.getElementById('servico').value;
+      const data = document.getElementById('data').value;
+      const horario = document.getElementById('horario').value;
+      const pagamento = document.getElementById('pagamento').value;
+      const obs = document.getElementById('obs').value.trim();
+
+      if (!nome || !telefone || !profissional || !servico || !data || !horario || !pagamento) {
+        showError('Preencha todos os campos obrigatórios antes de continuar.');
+        return;
+      }
+
+      if (!WHATSAPP_NUMBER || WHATSAPP_NUMBER === '5500000000000') {
+        showError('Atualize o número do WhatsApp da barbearia no código antes de publicar.');
+        return;
+      }
+
+      const message = [
+        'Olá, gostaria de solicitar um agendamento na IPA Barber Shop.',
+        '',
+        `Nome: ${nome}`,
+        `Telefone: ${telefone}`,
+        `Profissional: ${profissional}`,
+        `Serviço: ${servico}`,
+        `Data: ${formatDateBR(data)}`,
+        `Horário: ${horario}`,
+        `Forma de pagamento: ${pagamento}`,
+        `Observações: ${obs || 'Nenhuma'}`,
+        '',
+        'Fico no aguardo da confirmação do horário. Obrigado!'
+      ].join('\n');
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.location.href = url;
+    });
+
+    clearBtn.addEventListener('click', function () {
+      form.reset();
+      clearError();
+    });
+  </script>
+</body>
+</html>
